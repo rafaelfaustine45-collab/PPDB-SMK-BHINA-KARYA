@@ -1,0 +1,261 @@
+# ========================================================
+# SMK Bhina Karya Karanganyar - Clean URLs & Optimization
+# ========================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /web_PPDB_sekolah/
+
+    # ----------------------------------------------------
+    # 1. ASSET & STATIC FILE PASS-THROUGH
+    # ----------------------------------------------------
+    # Jangan rewrite file CSS, JS, font, gambar di folder assets/ atau uploads/
+    RewriteRule ^assets/ - [L]
+    RewriteRule ^uploads/ - [L]
+    RewriteRule ^.+/(assets/.*)$ $1 [L,NC]
+    RewriteRule ^.+/(uploads/.*)$ $1 [L,NC]
+
+    # ----------------------------------------------------
+    # 2. REDIRECT PERMANEN (301) URL LAMA KE CLEAN URL
+    # (Dijalankan sebelum cek -f agar .php/.html lama selalu dialihkan)
+    # ----------------------------------------------------
+    # Redirect root index.php -> ./
+    RewriteCond %{THE_REQUEST} [/\s]index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ ./ [R=301,L]
+
+    # Redirect frontend/index.html -> ./
+    RewriteCond %{THE_REQUEST} [/\s]frontend/index(?:\.html)?[\s?] [NC]
+    RewriteRule ^frontend/index(?:\.html)?$ ./ [R=301,L]
+
+    # Redirect frontend/*.html -> /clean-url
+    RewriteCond %{THE_REQUEST} [/\s]frontend/([a-zA-Z0-9_-]+)(?:\.html)?[\s?] [NC]
+    RewriteRule ^frontend/([a-zA-Z0-9_-]+)(?:\.html)?$ %1 [R=301,L]
+
+    # Redirect backend/*.php -> clean url
+    RewriteCond %{THE_REQUEST} [/\s]backend/ppdb(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/ppdb(?:\.php)?$ ppdb [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/cek_status(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/cek_status(?:\.php)?$ cek-status [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/login_siswa(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/login_siswa(?:\.php)?$ login-siswa [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/dashboard_siswa(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/dashboard_siswa(?:\.php)?$ dashboard-siswa [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/cetak_bukti(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/cetak_bukti(?:\.php)?$ cetak-bukti [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/logout_siswa(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/logout_siswa(?:\.php)?$ logout-siswa [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/login(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/login(?:\.php)?$ login [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]backend/proses_pesanan(?:\.php)?[\s?] [NC]
+    RewriteRule ^backend/proses_pesanan(?:\.php)?$ proses-pesanan [R=301,L]
+
+    # Redirect file PHP root ke Clean URL
+    RewriteCond %{THE_REQUEST} [/\s]ppdb\.php[\s?] [NC]
+    RewriteRule ^ppdb\.php$ ppdb [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]cek_status\.php[\s?] [NC]
+    RewriteRule ^cek_status\.php$ cek-status [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]login\.php[\s?] [NC]
+    RewriteRule ^login\.php$ login [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]login_siswa\.php[\s?] [NC]
+    RewriteRule ^login_siswa\.php$ login-siswa [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]dashboard_siswa\.php[\s?] [NC]
+    RewriteRule ^dashboard_siswa\.php$ dashboard-siswa [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]cetak_bukti\.php[\s?] [NC]
+    RewriteRule ^cetak_bukti\.php$ cetak-bukti [R=301,L]
+
+    # Redirect admin/*.php ke clean admin URLs
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:admin_dashboard(?:\.php)?|dashboard\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:admin_dashboard(?:\.php)?|dashboard\.php)$ admin/dashboard [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/index\.php[\s?] [NC]
+    RewriteRule ^admin/index\.php$ admin/dashboard [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:data_pendaftar(?:\.php)?|data-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:data_pendaftar(?:\.php)?|data-pendaftar\.php)$ admin/data-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:detail_pendaftar(?:\.php)?|detail-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:detail_pendaftar(?:\.php)?|detail-pendaftar\.php)$ admin/detail-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:edit_pendaftar(?:\.php)?|edit-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:edit_pendaftar(?:\.php)?|edit-pendaftar\.php)$ admin/edit-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:hapus_pendaftar(?:\.php)?|hapus-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:hapus_pendaftar(?:\.php)?|hapus-pendaftar\.php)$ admin/hapus-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:cetak_rekap(?:\.php)?|cetak-rekap\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:cetak_rekap(?:\.php)?|cetak-rekap\.php)$ admin/cetak-rekap [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/pengaturan\.php[\s?] [NC]
+    RewriteRule ^admin/pengaturan\.php$ admin/pengaturan [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:data_pesanan(?:\.php)?|data-pesanan\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:data_pesanan(?:\.php)?|data-pesanan\.php)$ admin/data-pesanan [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:fasilitas\.php|kelola-fasilitas\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:fasilitas\.php|kelola-fasilitas\.php)$ admin/fasilitas [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:produk\.php|kelola-produk\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:produk\.php|kelola-produk\.php)$ admin/produk [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/users\.php[\s?] [NC]
+    RewriteRule ^admin/users\.php$ admin/users [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/profil\.php[\s?] [NC]
+    RewriteRule ^admin/profil\.php$ admin/profil [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/logout\.php[\s?] [NC]
+    RewriteRule ^admin/logout\.php$ admin/logout [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:export_pendaftar(?:\.php)?|export-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:export_pendaftar(?:\.php)?|export-pendaftar\.php)$ admin/export-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:export_pesanan(?:\.php)?|export-pesanan\.php)[\s?] [NC]
+    RewriteRule ^admin/(?:export_pesanan(?:\.php)?|export-pesanan\.php)$ admin/export-pesanan [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/admin_login(?:\.php)?[\s?] [NC]
+    RewriteRule ^admin/admin_login(?:\.php)?$ login [R=301,L]
+
+    # ----------------------------------------------------
+    # 3. HILANGKAN TRAILING SLASH (Kecuali folder fisik)
+    # ----------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ $1 [R=301,L]
+
+    # ----------------------------------------------------
+    # 4. INTERNAL REWRITES (Clean URL -> File Fisik Target)
+    # ----------------------------------------------------
+    # Jangan rewrite jika file fisik non-PHP sudah ada
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_URI} !\.(php|html)$ [NC]
+    RewriteRule ^ - [L]
+
+    # Halaman Publik
+    RewriteRule ^$ index.php [L]
+    RewriteRule ^beranda$ frontend/index.html [L]
+    RewriteRule ^profil$ frontend/profil.html [L]
+    RewriteRule ^jurusan$ frontend/jurusan.html [L]
+    RewriteRule ^prestasi$ frontend/prestasi.html [L]
+    RewriteRule ^fasilitas$ frontend/fasilitas.php [L]
+    RewriteRule ^produk$ frontend/produk.php [L]
+    RewriteRule ^bkk$ frontend/bkk.php [L]
+    RewriteRule ^kontak$ frontend/kontak.html [L]
+
+    # Calon Siswa & SPMB
+    RewriteRule ^ppdb$ backend/ppdb.php [L,QSA]
+    RewriteRule ^daftar$ backend/ppdb.php [L,QSA]
+    RewriteRule ^cek-status$ backend/cek_status.php [L,QSA]
+    RewriteRule ^cek_status$ backend/cek_status.php [L,QSA]
+    RewriteRule ^login-siswa$ backend/login_siswa.php [L,QSA]
+    RewriteRule ^login_siswa$ backend/login_siswa.php [L,QSA]
+    RewriteRule ^portal-siswa$ backend/login_siswa.php [L,QSA]
+    RewriteRule ^dashboard-siswa$ backend/dashboard_siswa.php [L,QSA]
+    RewriteRule ^dashboard_siswa$ backend/dashboard_siswa.php [L,QSA]
+    RewriteRule ^cetak-bukti$ backend/cetak_bukti.php [L,QSA]
+    RewriteRule ^cetak_bukti$ backend/cetak_bukti.php [L,QSA]
+    RewriteRule ^logout-siswa$ backend/logout_siswa.php [L,QSA]
+    RewriteRule ^logout_siswa$ backend/logout_siswa.php [L,QSA]
+    RewriteRule ^proses-pesanan$ backend/proses_pesanan.php [L,QSA]
+
+    # Admin Portal (Top level router)
+    RewriteRule ^login$ backend/login.php [L,QSA]
+    RewriteRule ^admin-login$ backend/login.php [L,QSA]
+    RewriteRule ^admin/login$ backend/login.php [L,QSA]
+    RewriteRule ^admin/?$ admin/admin_dashboard.php [L,QSA]
+    RewriteRule ^admin/dashboard$ admin/admin_dashboard.php [L,QSA]
+    RewriteRule ^admin/data-pendaftar$ admin/data_pendaftar.php [L,QSA]
+    RewriteRule ^admin/pendaftar$ admin/data_pendaftar.php [L,QSA]
+    RewriteRule ^admin/detail-pendaftar$ admin/detail_pendaftar.php [L,QSA]
+    RewriteRule ^admin/edit-pendaftar$ admin/edit_pendaftar.php [L,QSA]
+    RewriteRule ^admin/hapus-pendaftar$ admin/hapus_pendaftar.php [L,QSA]
+    RewriteRule ^admin/cetak-rekap$ admin/cetak_rekap.php [L,QSA]
+    RewriteRule ^admin/pengaturan$ admin/pengaturan.php [L,QSA]
+    RewriteRule ^admin/kuota$ admin/pengaturan.php [L,QSA]
+    RewriteRule ^admin/fasilitas$ admin/fasilitas.php [L,QSA]
+    RewriteRule ^admin/kelola-fasilitas$ admin/fasilitas.php [L,QSA]
+    RewriteRule ^admin/produk$ admin/produk.php [L,QSA]
+    RewriteRule ^admin/kelola-produk$ admin/produk.php [L,QSA]
+    RewriteRule ^admin/bkk$ admin/bkk.php [L,QSA]
+    RewriteRule ^admin/kelola-bkk$ admin/bkk.php [L,QSA]
+    RewriteRule ^admin/data-pesanan$ admin/data_pesanan.php [L,QSA]
+    RewriteRule ^admin/pesanan$ admin/data_pesanan.php [L,QSA]
+    RewriteRule ^admin/users$ admin/users.php [L,QSA]
+    RewriteRule ^admin/profil$ admin/profil.php [L,QSA]
+    RewriteRule ^admin/logout$ admin/logout.php [L,QSA]
+    RewriteRule ^admin/export-pendaftar$ admin/export_pendaftar.php [L,QSA]
+    RewriteRule ^admin/export-pesanan$ admin/export_pesanan.php [L,QSA]
+
+    # Fallback ke Router index.php jika ada rute lain
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?route=$1 [L,QSA]
+</IfModule>
+
+# 5. GZIP / DEFLATE COMPRESSION (Drastically reduces file transfer sizes)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/atom+xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/woff
+    AddOutputFilterByType DEFLATE font/woff2
+</IfModule>
+
+# 6. BROWSER CACHING (Fast subsequent page loads from browser cache)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 2 days"
+
+    # CSS & JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/x-javascript "access plus 1 month"
+
+    # Images
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+
+    # Fonts
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/otf "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# 7. HTTP HEADERS & SECURITY
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|webp|svg|woff|woff2|ttf)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>

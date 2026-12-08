@@ -1,0 +1,101 @@
+# ========================================================
+# SMK Bhina Karya Karanganyar - Admin Clean URLs
+# ========================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /web_PPDB_sekolah/admin/
+
+    # Hilangkan trailing slash kecuali direktori fisik
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ $1 [R=301,L]
+
+    # ----------------------------------------------------
+    # 1. 301 REDIRECT URL LAMA / .PHP KE CLEAN ADMIN URL
+    # Hanya aktif jika URL yang diminta memuat .php atau nama file lama.
+    # JANGAN PERNAH redirect jika request sudah berupa clean URL!
+    # ----------------------------------------------------
+    # Redirect admin_dashboard / dashboard.php -> dashboard
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:admin_dashboard(?:\.php)?|dashboard\.php)[\s?] [NC]
+    RewriteRule ^(?:admin_dashboard(?:\.php)?|dashboard\.php)$ dashboard [R=301,L]
+
+    # Redirect index.php -> dashboard
+    RewriteCond %{THE_REQUEST} [/\s]admin/index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ dashboard [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:data_pendaftar(?:\.php)?|data-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^(?:data_pendaftar(?:\.php)?|data-pendaftar\.php)$ data-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:detail_pendaftar(?:\.php)?|detail-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^(?:detail_pendaftar(?:\.php)?|detail-pendaftar\.php)$ detail-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:edit_pendaftar(?:\.php)?|edit-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^(?:edit_pendaftar(?:\.php)?|edit-pendaftar\.php)$ edit-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:hapus_pendaftar(?:\.php)?|hapus-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^(?:hapus_pendaftar(?:\.php)?|hapus-pendaftar\.php)$ hapus-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:cetak_rekap(?:\.php)?|cetak-rekap\.php)[\s?] [NC]
+    RewriteRule ^(?:cetak_rekap(?:\.php)?|cetak-rekap\.php)$ cetak-rekap [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/pengaturan\.php[\s?] [NC]
+    RewriteRule ^pengaturan\.php$ pengaturan [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:data_pesanan(?:\.php)?|data-pesanan\.php)[\s?] [NC]
+    RewriteRule ^(?:data_pesanan(?:\.php)?|data-pesanan\.php)$ data-pesanan [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/users\.php[\s?] [NC]
+    RewriteRule ^users\.php$ users [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/profil\.php[\s?] [NC]
+    RewriteRule ^profil\.php$ profil [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/logout\.php[\s?] [NC]
+    RewriteRule ^logout\.php$ logout [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:export_pendaftar(?:\.php)?|export-pendaftar\.php)[\s?] [NC]
+    RewriteRule ^(?:export_pendaftar(?:\.php)?|export-pendaftar\.php)$ export-pendaftar [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:export_pesanan(?:\.php)?|export-pesanan\.php)[\s?] [NC]
+    RewriteRule ^(?:export_pesanan(?:\.php)?|export-pesanan\.php)$ export-pesanan [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:fasilitas\.php|kelola-fasilitas\.php)[\s?] [NC]
+    RewriteRule ^(?:fasilitas\.php|kelola-fasilitas\.php)$ fasilitas [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:produk\.php|kelola-produk\.php)[\s?] [NC]
+    RewriteRule ^(?:produk\.php|kelola-produk\.php)$ produk [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/(?:bkk\.php|kelola-bkk\.php)[\s?] [NC]
+    RewriteRule ^(?:bkk\.php|kelola-bkk\.php)$ bkk [R=301,L]
+
+    RewriteCond %{THE_REQUEST} [/\s]admin/admin_login(?:\.php)?[\s?] [NC]
+    RewriteRule ^admin_login(?:\.php)?$ ../login [R=301,L]
+
+    # ----------------------------------------------------
+    # 2. INTERNAL REWRITES (Clean URL -> File PHP target)
+    # ----------------------------------------------------
+    RewriteRule ^$ admin_dashboard.php [L,QSA]
+    RewriteRule ^dashboard$ admin_dashboard.php [L,QSA]
+    RewriteRule ^data-pendaftar$ data_pendaftar.php [L,QSA]
+    RewriteRule ^pendaftar$ data_pendaftar.php [L,QSA]
+    RewriteRule ^detail-pendaftar$ detail_pendaftar.php [L,QSA]
+    RewriteRule ^edit-pendaftar$ edit_pendaftar.php [L,QSA]
+    RewriteRule ^hapus-pendaftar$ hapus_pendaftar.php [L,QSA]
+    RewriteRule ^cetak-rekap$ cetak_rekap.php [L,QSA]
+    RewriteRule ^pengaturan$ pengaturan.php [L,QSA]
+    RewriteRule ^kuota$ pengaturan.php [L,QSA]
+    RewriteRule ^data-pesanan$ data_pesanan.php [L,QSA]
+    RewriteRule ^pesanan$ data_pesanan.php [L,QSA]
+    RewriteRule ^fasilitas$ fasilitas.php [L,QSA]
+    RewriteRule ^kelola-fasilitas$ fasilitas.php [L,QSA]
+    RewriteRule ^produk$ produk.php [L,QSA]
+    RewriteRule ^kelola-produk$ produk.php [L,QSA]
+    RewriteRule ^bkk$ bkk.php [L,QSA]
+    RewriteRule ^kelola-bkk$ bkk.php [L,QSA]
+    RewriteRule ^users$ users.php [L,QSA]
+    RewriteRule ^profil$ profil.php [L,QSA]
+    RewriteRule ^logout$ logout.php [L,QSA]
+    RewriteRule ^export-pendaftar$ export_pendaftar.php [L,QSA]
+    RewriteRule ^export-pesanan$ export_pesanan.php [L,QSA]
+    RewriteRule ^login$ ../backend/login.php [L,QSA]
+</IfModule>

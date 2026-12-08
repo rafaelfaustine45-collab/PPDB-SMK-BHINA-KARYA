@@ -1,0 +1,43 @@
+# ========================================================
+# Keamanan Direktori Uploads - Anti-Webshell & Script Execution
+# ========================================================
+
+# 1. Nonaktifkan index direktori
+Options -Indexes -ExecCGI
+
+# 2. Matikan interpreter engine PHP di dalam folder ini
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# 3. Hapus handler script untuk mencegah eksekusi
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .cgi .pl .py .sh
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .cgi .pl .py .sh
+
+# 4. Blokir langsung segala akses ke ekstensi berbahaya
+<FilesMatch "(?i)\.(php|phtml|php3|php4|php5|php7|php8|phar|cgi|pl|py|sh|asp|aspx|jsp|exe|bat|cmd|shtml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Deny,Allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 5. Hanya izinkan tipe konten gambar dan PDF
+<FilesMatch "(?i)\.(jpg|jpeg|png|gif|webp|pdf)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Allow from all
+    </IfModule>
+</FilesMatch>
